@@ -465,8 +465,11 @@ copyBtn.addEventListener('click', async () => {
     }
     // 拼接完整内容
     if (fullContent.includes('{messenger}')) {
-      fullContent = fullContent.replace('{messenger}', ` ${messageFullLink} `)
-      // fullContent = fullContent.replace('{messenger}', ` ${config.messengerUrl} `)
+      if (config.messengerUrl.includes('shurl.me')) {
+        fullContent = fullContent.replace('{messenger}', ` ${config.messengerUrl.trim()} `)
+      } else {
+        fullContent = fullContent.replace('{messenger}', ` ${messageFullLink} `)
+      }
     }
     if (fullContent.includes('{website}')) {
       fullContent = fullContent.replace('{website}', ` ${fullLink} `)
